@@ -1,4 +1,5 @@
 from aiogram import F, Router
+from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.types.callback_query import CallbackQuery
 
@@ -9,6 +10,50 @@ from saver import async_save_date
 AD = ADMIN
 db = datebase
 router = Router()
+
+@router.message(Command("remove"))
+async def cmd_remove_person(message: Message):
+    chat_id = message.chat.id
+    if not message.text:
+        return
+        
+    args = message.text.strip().split(maxsplit=3)
+    if len(args) < 2:
+        await message.answer(
+            "<b>❌ Неверный формат!</b>\n"
+            "Используйте: <code>/remove Имя Фамилия</code> или <code>/remove Имя -</code>",
+            parse_mode="HTML"
+        )
+        return
+        
+    name = args[1]
+    surname = args[2] if len(args) > 2 else ""
+    if surname in "-/.,\\;:-*/!@#$%&()*-_~`":
+        surname = ""
+        
+    if chat_id not in db or not db[chat_id]:
+        await message.answer("❌ В этом чате нет записей в базе данных.")
+        return
+        
+    # Find matching key
+    target_key = None
+    for (db_name, db_surname) in db[chat_id].keys():
+        if db_name.lower() == name.lower() and (db_surname.lower() == surname.lower() or not surname):
+            target_key = (db_name, db_surname)
+            break
+            
+    if not target_key:
+        await message.answer(f"❌ Запись для <b>{name} {surname}</b> не найдена.", parse_mode="HTML")
+        return
+        
+    del db[chat_id][target_key]
+    await async_save_date()
+    
+    await message.answer(
+        f"✅ <b>Запись успешно удалена!</b>\n"
+        f"Имя: {target_key[0]} {target_key[1]}",
+        parse_mode="HTML"
+    )
 
 @router.callback_query(F.data == '/remove')
 async def remove_person(callback: CallbackQuery):

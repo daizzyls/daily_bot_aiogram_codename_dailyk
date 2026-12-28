@@ -7,3 +7,4 @@ other/
 set.py
 datebase.py
 addfunds.py
+remove_old.py

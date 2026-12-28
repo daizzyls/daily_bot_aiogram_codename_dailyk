@@ -17,6 +17,8 @@ from Info import router as info_router
 #keyboard&TOKEN
 from myid import keyboard
 from myid import router as telegram_info_router
+from Remind import check_reminders
+from Remind import router as remind_router
 from Remove import router as remove_router
 from strTOK import BOT_TOKEN
 
@@ -39,6 +41,7 @@ dp.include_router(info_router)
 dp.include_router(gift_router)
 dp.include_router(telegram_info_router)
 dp.include_router(finance_router)
+dp.include_router(remind_router)
 
 # =========================DataBase========================= #
 database = datebase
@@ -67,6 +70,10 @@ async def strart_instruction(message: Message):
              "<blockquote><b>Example: <i>/date Name Surname DD-MM-YYYY</i></b></blockquote>\n"
              "<blockquote><b>Also: <i>/date Name - DD-MM-YYYY</i></b></blockquote>\n\n"
              
+             "<code>/remind [Имя] [Фамилия] [дней]</code> - <b>получить напоминание заранее о дне рождения</b>\n"
+             "<blockquote><b>Пример: <i>/remind Иван Иванов 3</i></b></blockquote>\n"
+             "<blockquote><b>Пример: <i>/remind Анна - 7</i></b></blockquote>\n\n"
+             
              "<code>/gift</code> - <b>add your congratulation in the database</b>\n"
              "<blockquote><b>Example: <i>/gift your_text</i></b></blockquote>\n"
              "If you need to enter name in text , write like this:<code>{name}</code>\n"
@@ -84,6 +91,7 @@ async def strart_instruction(message: Message):
 async def main():
     asyncio.create_task(daily_date(bot))
     asyncio.create_task(clear_daily_list())
+    asyncio.create_task(check_reminders(bot))
 
     print("Bot is RUN....")
     
