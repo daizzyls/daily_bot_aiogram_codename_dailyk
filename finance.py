@@ -6,6 +6,8 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
+from configur import ADMIN
+
 router = Router()
 
 DATA_FILE = "finance_storage.json"
@@ -17,8 +19,8 @@ def load_finance_data():
                 # keys in json are strings, we convert chat_id keys to int
                 data = json.load(f)
                 return {int(k): v for k, v in data.items()}
-        except Exception:
-            error
+        except Exception as e:
+            print(e)
     return {}
 
 def save_finance_data(data):
@@ -38,7 +40,7 @@ def get_user_fin(user_id: int):
     if user_id not in finance_db:
         finance_db[user_id] = {
             "balance": 0.0,
-            "currency": "USD",
+            "currency": "BYN",
             "history": [],
             "deposits": []
         }
@@ -49,11 +51,11 @@ async def cmd_zp(message: Message):
     user_id = None
     if message.text and message.from_user:
         user_id = message.from_user.id
-        args = message.text.split(maxsplit=1)
+        args = message.text.split(maxsplit=2)
     
     if len(args) < 2:
         await message.answer(
-            "<b>Use:</b> <code>/zp count </code>\n"
+            "<b>Use:</b> <code>/zp count description</code>\n"
             "<i><b>Example:</b></i> <code>/zp 2500 I don't care if Pound drops, I'm still getting pounded</code>\n",
             parse_mode="HTML"
         )
@@ -61,20 +63,26 @@ async def cmd_zp(message: Message):
     
     try:
         amount = float(args[1].replace(',', '.'))
+        default_desc = "I don't care if Pound drops, I'm still getting pounded"
+        desc = 
     except ValueError:
         await message.answer("Incorrect format. Type number, example: <code>/zp 1500</code>", parse_mode="HTML")
         return
     if user_id:
         fin = get_user_fin(user_id)
         fin["balance"] += amount
-        fin["history"].append({"type": "zp", "amount": amount, "desc": desc})
+        fin["history"].append({
+            "type": "zp", 
+            "amount": amount, 
+            "desc": default_desc if user_id == ADMIN else desc
+        })
         save_finance_data(finance_db)
     
     await message.answer(
-        f"✅ <b>Зарплата / доход успешно зачислен!</b>\n"
-        f"➕ Сумма: <code>+{amount}</code>\n"
-        f"📝 Описание: {desc}\n"
-        f"💰 Текущий баланс: <code>{fin['balance']:.2f}</code>",
+        f"✔️🎉<b>SALARY is HERE !!!</b>💰\n"
+        f"Amount: <code>+{amount}</code>\n"
+        f"Description: <i>{desc}</i>\n"
+        f"💰Current: <code>{fin['balance']:.2f}</code> BYN",
         parse_mode="HTML"
     )
 
@@ -88,9 +96,9 @@ async def cmd_spend(message: Message):
     
     if len(args) < 2:
         await message.answer(
-            "<b>💸 Учет расходов:</b>\n\n"
-            "Используйте: <code>/spend [сумма] [описание траты]</code>\n"
-            "<i>Пример:</i> <code>/spend 150 Продукты</code>",
+            "<b>Money spending:</b>\n\n"
+            "Use: <code>/spend amount description</code>\n"
+            "<i>Пример:</i> <code>/spend 150.05 contraceptives (condoms)</code>",
             parse_mode="HTML"
         )
         return
@@ -98,10 +106,13 @@ async def cmd_spend(message: Message):
     try:
         amount = float(args[1].replace(',', '.'))
     except ValueError:
-        await message.answer("❌ Неверный формат суммы. Пример: <code>/spend 50 Кофе</code>", parse_mode="HTML")
+        await message.answer(text=(
+            "Incorrect amount format.\n "
+            "Example: <code>/spend 9.99 Woman</code>")
+            , parse_mode="HTML")
         return
         
-    desc = args[2] if len(args) > 2 else "Трата"
+    desc = args[2] if len(args) > 2 else "Condoms"
     
     fin = get_user_fin(user_id)
     fin["balance"] -= amount
@@ -109,14 +120,14 @@ async def cmd_spend(message: Message):
     save_finance_data(finance_db)
     
     await message.answer(
-        f"💸 <b>Расход успешно записан!</b>\n"
-        f"➖ Сумма: <code>-{amount}</code>\n"
-        f"📝 Описание: {desc}\n"
-        f"💰 Текущий баланс: <code>{fin['balance']:.2f}</code>",
+        f"<b>Spending seccessefuly written!</b>\n"
+        f"Amount: <code>-{amount}</code>\n"
+        f"Description: {desc}\n"
+        f"💰Current: <code>{fin['balance']:.2f}</code>",
         parse_mode="HTML"
     )
 
-@router.message(Command("balance", "bal", "баланс"))
+@router.message(Command("balance", "bal", "баланс" , "балик "))
 async def cmd_balance(message: Message):
     if not message.from_user:
         return
@@ -128,30 +139,30 @@ async def cmd_balance(message: Message):
         sign = "+" if item["type"] == "zp" else "-"
         history_lines.append(f"{sign} {item['amount']} — {item['desc']}")
         
-    hist_text = "\n".join(history_lines) if history_lines else "История пуста."
+    hist_text = "\n".join(history_lines) if history_lines else "History is empty."
     
     await message.answer(
-        f"💼 <b>Состояние финансов:</b>\n\n"
-        f"💰 Баланс: <code>{fin['balance']:.2f}</code>\n\n"
-        f"📋 <b>Последние операции:</b>\n"
-        f"<pre>{hist_text}</pre>",
+        f"<b>Finance state:</b>\n\n"
+        f"<blockquote><b>Balacne</b>: <code>{fin['balance']:.2f}</code>\n\n"
+        f"<b>Latest operations:</b>\n"
+        f"<pre>{hist_text}</pre></blockquote>",
         parse_mode="HTML"
     )
 
-@router.message(Command("deposit", "dep", "депозит"))
+@router.message(Command("deposit", "dep", "депозит" , "деп"))
 async def cmd_deposit(message: Message):
 
     if message.text:
         args = message.text.split()
     
-    # /deposit amount rate_annual months [monthly_topup]
+    # /deposit amount rate_annual months 
     if len(args) < 4:
         await message.answer(
-            "🏦 <b>Калькулятор депозита:</b>\n\n"
-            "Рассчитывает прибыль по месяцам, пополнения и итоговую сумму.\n"
-            "Используйте: <code>/deposit [сумма] [годовой_%] [месяцев] [ежемесячное_пополнение(опц)]</code>\n"
-            "<i>Пример:</i> <code>/deposit 10000 12 12 500</code>\n"
-            "(10 000 стартовых, 12% годовых, на 12 месяцев, с пополнением по 500 каждый месяц)",
+            "<b>Deposit Calculator:</b>\n\n"
+            "Calculate profit per month, top-ups and total amount.\n"
+            "Use: <code>/deposit [amount] [year percent %] [months count] </code>\n"
+            "<i>Example:</i> <code>/deposit 10000 13.5 12 </code>\n"
+            "(10 000 start, 12% annual, 12 months)",
             parse_mode="HTML"
         )
         return

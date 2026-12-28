@@ -53,9 +53,9 @@ async def strart_instruction(message: Message):
     await message.answer(
         text="<b>Hi! I'm Daily & Finance Bot.</b>\n\n"
              
-             "<b>💰 Финансы и депозиты:</b>\n"
-             "<code>/zp [сумма] [описание]</code> - <b>добавить зарплату / доход</b>\n"
-             "<blockquote><b>Пример: <i>/zp 2500 USD Аванс</i></b></blockquote>\n"
+             "<b>Funds:</b>\n"
+             "<b><code>/zp [amount] [description]</code></b> - <i>add salary / top up wallet</i>\n"
+             "<blockquote><b>Пример: <i>/zp 2500 cards , money and 2 guns</i></b></blockquote>\n"
              "<code>/spend [сумма] [описание]</code> - <b>записать трату (вычитается с баланса)</b>\n"
              "<blockquote><b>Пример: <i>/spend 50 Кофе и обед</i></b></blockquote>\n"
              "<code>/balance</code> - <b>показать текущий баланс и историю операций</b>\n"
