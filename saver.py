@@ -7,7 +7,7 @@ from datebase import datebase as database
 
 def save_date():
     with open("datebase.py", "w", encoding="utf-8") as data:
-        data.write(f"datebase: dict[int, dict[tuple[str, str], tuple[str, str]]] = {repr(database)}")
+        data.write(f"datebase: dict[int, dict[tuple[str, str], tuple[str, str]]] = {database!r}")
 
 async def async_save_date():
     await asyncio.to_thread(save_date)

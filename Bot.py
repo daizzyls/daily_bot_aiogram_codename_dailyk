@@ -5,24 +5,24 @@ from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 
+from congratulations import congratulations
+from datebase import datebase
+
 #routers
 from Datee import router as date_router
+from finance import router as finance_router
 from Gift import router as gift_router
 from Info import router as info_router
-from Remove import router as remove_router
-from myid import router as telegram_info_router
 
+#keyboard&TOKEN
+from myid import keyboard
+from myid import router as telegram_info_router
+from Remove import router as remove_router
+from strTOK import BOT_TOKEN
 
 #tasks
 from tasks import clear_daily_list, daily_date
 from today import congratulated_today
-from congratulations import congratulations
-from datebase import datebase
-
-
-#keyboard&TOKEN
-from myid import keyboard
-from strTOK import BOT_TOKEN
 
 # =========================SETTINGS========================= #
 TELEGRAM_TOKEN = BOT_TOKEN
@@ -38,6 +38,7 @@ dp.include_router(date_router)
 dp.include_router(info_router)
 dp.include_router(gift_router)
 dp.include_router(telegram_info_router)
+dp.include_router(finance_router)
 
 # =========================DataBase========================= #
 database = datebase
@@ -50,10 +51,18 @@ today_congratulated = congratulated_today
 @dp.message(CommandStart())
 async def strart_instruction(message: Message):
     await message.answer(
-        text="<b>Hi! I'm DailyBot.</b>\n"
-        
-             "<b>Here are my commands:</b>\n\n"
+        text="<b>Hi! I'm Daily & Finance Bot.</b>\n\n"
              
+             "<b>💰 Финансы и депозиты:</b>\n"
+             "<code>/zp [сумма] [описание]</code> - <b>добавить зарплату / доход</b>\n"
+             "<blockquote><b>Пример: <i>/zp 2500 USD Аванс</i></b></blockquote>\n"
+             "<code>/spend [сумма] [описание]</code> - <b>записать трату (вычитается с баланса)</b>\n"
+             "<blockquote><b>Пример: <i>/spend 50 Кофе и обед</i></b></blockquote>\n"
+             "<code>/balance</code> - <b>показать текущий баланс и историю операций</b>\n"
+             "<code>/deposit [сумма] [годовой_%] [месяцев] [пополнение/мес]</code> - <b>калькулятор депозита и прибыли</b>\n"
+             "<blockquote><b>Пример: <i>/deposit 10000 12 12 500</i></b></blockquote>\n\n"
+
+             "<b>🎂 Дни рождения и поздравления:</b>\n"
              "<code>/date</code> - <b>add your name and birthdate to database</b>\n"
              "<blockquote><b>Example: <i>/date Name Surname DD-MM-YYYY</i></b></blockquote>\n"
              "<blockquote><b>Also: <i>/date Name - DD-MM-YYYY</i></b></blockquote>\n\n"
