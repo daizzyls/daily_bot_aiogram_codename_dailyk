@@ -6,3 +6,4 @@ venv/
 other/
 set.py
 datebase.py
+addfunds.py
