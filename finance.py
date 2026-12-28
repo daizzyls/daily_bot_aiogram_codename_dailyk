@@ -67,7 +67,7 @@ async def cmd_zp(message: Message):
     try:
         amount = float(args[1].replace(',', '.'))
         default_desc = "I don't care if Pound drops, I'm still getting pounded"
-        desc = args[2] if args[2] else "money"
+        desc = args[2] if (len(args) > 2) else "money"
     except ValueError:
         await message.answer("Incorrect format.\nType number, example: <code>/zp 1500 Poo Poo</code>\n", parse_mode="HTML")
         return
