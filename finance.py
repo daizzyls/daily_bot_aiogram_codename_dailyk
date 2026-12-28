@@ -6,7 +6,7 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
-from configur import ADMIN
+from configur import ADMIN, VIKI
 
 router = Router()
 
@@ -71,7 +71,7 @@ async def cmd_zp(message: Message):
         if len(args) > 2 :
             desc = args[2]
         else :
-            desc = default_desc if user_id == int(ADMIN) else "money"
+            desc = default_desc if (user_id == int(ADMIN) or user_id == int(VIKI)) else "money"
             
     except ValueError:
         await message.answer("Incorrect format.\nType number, example: <code>/zp 1500 Poo Poo</code>\n", parse_mode="HTML")
