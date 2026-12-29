@@ -30,8 +30,8 @@ async def write_dates(message: Message):
 
     if len(text_arr) < 4:
         await message.answer(
-            "<b>Неверный формат!</b>\n"
-            "Используйте: <code>/date Имя Фамилия ДД-ММ-ГГГГ</code>\n"
+            "<b>Incorrect format!</b>\n"
+            "Use: <code>/date Имя Фамилия ДД-ММ-ГГГГ</code>\n"
             "<i>Если фамилии нет, поставьте прочерк: /date Иван - 15-08-1995</i>",
             parse_mode="HTML"
         )
@@ -50,8 +50,8 @@ async def write_dates(message: Message):
         str_year = parsed_date.strftime("%Y")
     except ValueError:
         await message.answer(
-            "<b>Ошибка в формате даты!</b>\n"
-            "Убедитесь, что дата введена как <code>ДД-ММ-ГГГГ</code> (например: 15-08-1995).",
+            "<b>Error of data format!</b>\n"
+            "Check the correct enter of date <code>ДД-ММ-ГГГГ</code> (например: 15-08-1995).",
             parse_mode="HTML"
         )
         return
@@ -64,9 +64,9 @@ async def write_dates(message: Message):
     await async_save_date()
 
     if surname:
-        person_info = f"<b>Имя:</b> {name}\n<b>Фамилия:</b> {surname}"
+        person_info = f"<b>Name:</b> {name}\n<b>Surname:</b> {surname}"
     else:
-        person_info = f"<b>Имя:</b> {name}"
+        person_info = f"<b>Name:</b> {name}"
 
     builder = InlineKeyboardBuilder()
     builder.add(InlineKeyboardButton(
@@ -77,9 +77,9 @@ async def write_dates(message: Message):
 
 
     await message.answer(
-        "Успешно добавлено!\n"
+        "Seccessefuly added!\n"
         f"{person_info}\n"
-        f"<b>Дата рождения:</b> {str_date}-{str_year}\n",
+        f"<b>Birth date:</b> {str_date}-{str_year}\n",
         reply_markup=builder.as_markup(),
         parse_mode="HTML"
     )

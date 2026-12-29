@@ -65,23 +65,23 @@ async def strart_instruction(message: Message):
              "<code>/deposit [сумма] [годовой_%] [месяцев] [пополнение/мес]</code> - <b>калькулятор депозита и прибыли</b>\n"
              "<blockquote><b>Пример: <i>/deposit 10000 12 12 500</i></b></blockquote>\n\n"
 
-             "<b>🎂 Дни рождения и поздравления:</b>\n"
+             "<b> Дни рождения и поздравления:</b>\n"
              "<code>/date</code> - <b>add your name and birthdate to database</b>\n"
-             "<blockquote><b>Example: <i>/date Name Surname DD-MM-YYYY</i></b></blockquote>\n"
-             "<blockquote><b>Also: <i>/date Name - DD-MM-YYYY</i></b></blockquote>\n\n"
+             "<blockquote><b>Example: <i>/date Name Surname DD-MM-YYYY</i></b>\n"
+             "<b>Also: <i>/date Name - DD-MM-YYYY</i></b></blockquote>\n\n"
              
              "<code>/remind [Имя] [Фамилия] [дней]</code> - <b>получить напоминание заранее о дне рождения</b>\n"
-             "<blockquote><b>Пример: <i>/remind Иван Иванов 3</i></b></blockquote>\n"
-             "<blockquote><b>Пример: <i>/remind Анна - 7</i></b></blockquote>\n\n"
+             "<blockquote><b>Пример: <i>/remind Иван Иванов 3</i></b>\n"
+             "<b>Example: <i>/remind Анна - 7</i></b></blockquote>\n\n"
              
              "<code>/gift</code> - <b>add your congratulation in the database</b>\n"
-             "<blockquote><b>Example: <i>/gift your_text</i></b></blockquote>\n"
+             "<blockquote><b>Example: <i>/gift your_text</i></b>\n"
              "If you need to enter name in text , write like this:<code>{name}</code>\n"
-             "<blockquote><b>Example: <i>/gift Поздравляю тебя {name}!</i></b></blockquote>\n\n"
+             "<b>Example: <i>/gift Поздравляю тебя {name}!</i></b></blockquote>\n\n"
 
              "<code>/remove</code> - <b>delete member from the database</b>\n"
-             "<blockquote><b>Example: <i>/remove name DD-MM-YYYY</i></b></blockquote>\n"
-             "<blockquote><i><b>/remove Ivan 11-09-2001</b></i></blockquote>\n\n"
+             "<blockquote><b>Example: <i>/remove name DD-MM-YYYY</i></b>\n"
+             "<i><b>/remove Ivan 11-09-2001</b></i></blockquote>\n\n"
              
              "<code>/info</code> - <b>send database in this chat</b>",
         parse_mode="HTML"
