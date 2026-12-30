@@ -56,23 +56,23 @@ async def strart_instruction(message: Message):
     await message.answer(
         text="<b>Hi! I'm Daily & Finance Bot.</b>\n\n"
              
-             "<b>Funds:</b>\n"
+             "<b>FUNDS:</b>\n"
              "<b><code>/zp [amount] [description]</code></b> - <i>add salary / top up wallet</i>\n"
-             "<blockquote><b>Пример: <i>/zp 2500 cards , money and 2 guns</i></b></blockquote>\n"
-             "<code>/spend [сумма] [описание]</code> - <b>записать трату (вычитается с баланса)</b>\n"
-             "<blockquote><b>Пример: <i>/spend 50 Кофе и обед</i></b></blockquote>\n"
-             "<code>/balance</code> - <b>показать текущий баланс и историю операций</b>\n"
-             "<code>/deposit [сумма] [годовой_%] [месяцев] [пополнение/мес]</code> - <b>калькулятор депозита и прибыли</b>\n"
+             "<blockquote><b>Example: <i>/zp 2500 cards , money and 2 guns</i></b></blockquote>\n"
+             "<code>/spend [amount] [description]</code> - <b>spending record (deducted from balance)</b>\n"
+             "<blockquote><b>Example: <i>/spend 50 cup o' tea</i></b></blockquote>\n"
+             "<code>/balance</code> - <b>show current balance and transaction history</b>\n"
+             "<code>/deposit [name] [amount] [annual%] [months]</code> - <b>calculate deposit and profit</b>\n"
              "<blockquote><b>Пример: <i>/deposit 10000 12 12 500</i></b></blockquote>\n\n"
 
-             "<b> Дни рождения и поздравления:</b>\n"
+             "<b> Birth days and congratulations:</b>\n"
              "<code>/date</code> - <b>add your name and birthdate to database</b>\n"
              "<blockquote><b>Example: <i>/date Name Surname DD-MM-YYYY</i></b>\n"
              "<b>Also: <i>/date Name - DD-MM-YYYY</i></b></blockquote>\n\n"
              
-             "<code>/remind [Имя] [Фамилия] [дней]</code> - <b>получить напоминание заранее о дне рождения</b>\n"
-             "<blockquote><b>Пример: <i>/remind Иван Иванов 3</i></b>\n"
-             "<b>Example: <i>/remind Анна - 7</i></b></blockquote>\n\n"
+             "<code>/remind [name] [surname] [days]</code> - <b>receive a reminder early untill birthday</b>\n"
+             "<blockquote><b>Пример: <i>/remind Ivan Ivanov 3</i></b>\n"
+             "<b>Example: <i>/remind Ann - 7</i></b></blockquote>\n\n"
              
              "<code>/gift</code> - <b>add your congratulation in the database</b>\n"
              "<blockquote><b>Example: <i>/gift your_text</i></b>\n"
